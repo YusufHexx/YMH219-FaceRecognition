@@ -11,19 +11,19 @@ namespace YuzTanima
     {
         private List<(string Etiket, Mat Yuz)> kayitliYuzler;
 
+        private string klasorYolu;
+
         public YuzTaniyici(string klasorYolu, YuzAlgilayici yuzAlgilayici)
         {
+
+            this.klasorYolu = klasorYolu;
+
             kayitliYuzler = new List<(string, Mat)>();
 
-            if (!Directory.Exists(klasorYolu))
-            {
-                Directory.CreateDirectory(klasorYolu);
-                return;
-            }
+            Directory.CreateDirectory(klasorYolu);
 
-            // Kişilerin klasörlerini bul
-            string[] kisiKlasorleri =
-                Directory.GetDirectories(klasorYolu);
+            // kayıtlı kişilerin fotoğrafını yüklüyoruz
+            string[] kisiKlasorleri = Directory.GetDirectories(klasorYolu);
 
             foreach (string kisiKlasoru in kisiKlasorleri)
             {
@@ -33,7 +33,7 @@ namespace YuzTanima
 
                 foreach (string resimYolu in resimler)
                 {
-                    string uzanti = Path.GetExtension(resimYolu).ToLower();
+                    string uzanti = Path.GetExtension(resimYolu).ToLowerInvariant();
 
                     if (uzanti != ".jpg" &&
                         uzanti != ".jpeg" &&
@@ -63,49 +63,82 @@ namespace YuzTanima
             }
         }
 
-        // Yüz görüntüsünü karşılaştırmaya hazır hale getir
+        // Yüzü standart boyuta ve gri tonlamaya dönüştürdük
         private Mat YuzuHazirla(Mat yuz)
         {
             Mat griYuz = new Mat();
 
             if (yuz.Channels() == 3)
             {
-                Cv2.CvtColor(
-                    yuz,
-                    griYuz,
-                    ColorConversionCodes.BGR2GRAY
-                );
+                Cv2.CvtColor(yuz, griYuz, ColorConversionCodes.BGR2GRAY);
             }
+            
+            else if(yuz.Channels() == 1) yuz.CopyTo(griYuz);
+            
             else
             {
-                yuz.CopyTo(griYuz);
+                griYuz.Dispose();
+                throw new Exception("Desteklenmeyen görüntü biçimi!");
             }
 
             Mat boyutlandirilmis = new Mat();
 
-            Cv2.Resize(
-                griYuz,
-                boyutlandirilmis,
-                new OpenCvSharp.Size(100, 100)
-            );
+            Cv2.Resize(griYuz, boyutlandirilmis, new OpenCvSharp.Size(100, 100));
 
             griYuz.Dispose();
 
-            Cv2.EqualizeHist(
-                boyutlandirilmis,
-                boyutlandirilmis
-            );
+            Cv2.EqualizeHist(boyutlandirilmis, boyutlandirilmis);
 
             return boyutlandirilmis;
         }
+
+        // Yeni kişiye ait yüz örneğini klasöre kaydediyoruz
+        public bool OrnekEkle(string kisiAdi, Mat yuz)
+        {
+            if (string.IsNullOrWhiteSpace(kisiAdi))
+                throw new Exception("Kişi adı boş olamaz!");
+
+            
+            foreach (char karakter in Path.GetInvalidFileNameChars())
+            {
+                kisiAdi = kisiAdi.Replace(karakter, '_');
+            }
+
+            kisiAdi = kisiAdi.Trim();
+
+            if (string.IsNullOrWhiteSpace(kisiAdi))
+                throw new Exception("Geçerli bir kişi adı girin!");
+
+            // Yeni kisiye ait klasör
+            string kisiKlasoru = Path.Combine(klasorYolu, kisiAdi);
+
+            Directory.CreateDirectory(kisiKlasoru);
+
+            // Benzersiz fotoğraf adı oluşturduk
+            string dosyaAdi ="yuz_" + DateTime.Now.ToString("yyyyMMdd_HHmmssfff") + ".jpg";
+
+            string kayitYolu = Path.Combine(kisiKlasoru, dosyaAdi);
+
+            
+            bool kaydedildi = Cv2.ImWrite(kayitYolu, yuz);
+
+            if (!kaydedildi) return false;
+
+            // Yeni yüzü tanıma listesine ekledik
+            Mat hazirYuz = YuzuHazirla(yuz);
+
+            kayitliYuzler.Add((kisiAdi, hazirYuz));
+
+            return true;
+        }
+
 
         // Yeni yüzü kayıtlı yüzlerle karşılaştır
         public string TahminEt(Mat yeniYuz, out double benzerlik)
         {
             benzerlik = 0;
 
-            if (kayitliYuzler.Count == 0)
-                return "Kayitli kisi yok";
+            if (kayitliYuzler.Count == 0) return "Kayitli kisi yok";
 
             using Mat hazirYuz = YuzuHazirla(yeniYuz);
 
@@ -116,15 +149,11 @@ namespace YuzTanima
             {
                 using Mat fark = new Mat();
 
-                Cv2.Absdiff(
-                    hazirYuz,
-                    kayit.Yuz,
-                    fark
-                );
+                Cv2.Absdiff(hazirYuz, kayit.Yuz, fark);
 
                 Scalar ortalama = Cv2.Mean(fark);
 
-                // Piksel farkını benzerlik skoruna çevir
+                // Piksel farkını benzerlik skoruna çeviriyoruz
                 double skor = 100 - (ortalama.Val0 * 100 / 255);
 
                 if (skor > enYuksekSkor)
@@ -136,8 +165,8 @@ namespace YuzTanima
 
             benzerlik = enYuksekSkor;
 
-            // Düşük benzerlikte kişiyi tanınmamış kabul et
-            if (enYuksekSkor < 55)
+            // Benzerlik için skor ölçütü
+            if (enYuksekSkor < 80)
             {
                 tahmin = "Bilinmiyor";
             }

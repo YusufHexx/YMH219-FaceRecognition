@@ -3,16 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A658B59D-E346-4E3C-B2DD-459721BC7CCE}|YuzTanima\\YuzTanima.csproj|c:\\users\\hex\\desktop\\github\\ymh219-facerecognition\\yuztanima\\yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{A658B59D-E346-4E3C-B2DD-459721BC7CCE}|YuzTanima\\YuzTanima.csproj|solutionrelative:yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A658B59D-E346-4E3C-B2DD-459721BC7CCE}|YuzTanima\\YuzTanima.csproj|c:\\users\\hex\\desktop\\github\\ymh219-facerecognition\\yuztanima\\yuztanima\\yuztaniyici.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A658B59D-E346-4E3C-B2DD-459721BC7CCE}|YuzTanima\\YuzTanima.csproj|solutionrelative:yuztanima\\yuztaniyici.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A658B59D-E346-4E3C-B2DD-459721BC7CCE}|YuzTanima\\YuzTanima.csproj|c:\\users\\hex\\desktop\\github\\ymh219-facerecognition\\yuztanima\\yuztanima\\yuzalgilayici.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A658B59D-E346-4E3C-B2DD-459721BC7CCE}|YuzTanima\\YuzTanima.csproj|solutionrelative:yuztanima\\yuzalgilayici.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A978D81B-95D2-0EAE-8BC6-ADB50002948B}|YuzTanima\\YuzTanima.csproj|c:\\users\\hex\\desktop\\github\\ymh219-facerecognition\\yuztanima\\yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A978D81B-95D2-0EAE-8BC6-ADB50002948B}|YuzTanima\\YuzTanima.csproj|solutionrelative:yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -32,46 +24,19 @@
         },
         {
           "DockedWidth": 155,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "YuzTaniyici.cs",
-              "DocumentMoniker": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\YuzTaniyici.cs",
-              "RelativeDocumentMoniker": "YuzTanima\\YuzTaniyici.cs",
-              "ToolTip": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\YuzTaniyici.cs",
-              "RelativeToolTip": "YuzTanima\\YuzTaniyici.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJsAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T20:32:03.91Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Form1.cs [Tasar\u0131m]",
+              "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\Form1.cs",
               "RelativeDocumentMoniker": "YuzTanima\\Form1.cs",
-              "ToolTip": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\Form1.cs [Tasar\u0131m]",
-              "RelativeToolTip": "YuzTanima\\Form1.cs [Tasar\u0131m]",
+              "ToolTip": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\Form1.cs*",
+              "RelativeToolTip": "YuzTanima\\Form1.cs*",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAcwDYAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T20:18:52.388Z",
-              "EditorCaption": " [Tasar\u0131m]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "YuzAlgilayici.cs",
-              "DocumentMoniker": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\YuzAlgilayici.cs",
-              "RelativeDocumentMoniker": "YuzTanima\\YuzAlgilayici.cs",
-              "ToolTip": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\YuzAlgilayici.cs",
-              "RelativeToolTip": "YuzTanima\\YuzAlgilayici.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T20:31:13.796Z",
+              "WhenOpened": "2026-11-30T09:29:12.987Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

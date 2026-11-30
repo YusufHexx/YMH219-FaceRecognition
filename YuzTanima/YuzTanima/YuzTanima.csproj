@@ -23,4 +23,23 @@
     <PackageReference Include="OpenCvSharp4.Windows" Version="4.14.0.20261127" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\Faces\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Models\Faces\Yusuf\WIN_20261130_14_03_25_Pro.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Models\Faces\Yusuf\WIN_20261130_14_03_26_Pro.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Models\Faces\Yusuf\WIN_20261130_14_03_27_Pro.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Models\Faces\Yusuf\WIN_20261130_14_03_28_Pro.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

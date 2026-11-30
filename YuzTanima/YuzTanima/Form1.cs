@@ -31,7 +31,7 @@ namespace YuzTanima
 
 
             //Model dosyasının yolu
-            string modelYolu = Path.Combine(AppContext.BaseDirectory, "Models", "haarcascade_frontalfacee_default.xml");
+            string modelYolu = Path.Combine(AppContext.BaseDirectory, "Models", "haarcascade_frontalface_default.xml");
 
             //Yüz örnekleri
             string ornekKlasor = Path.Combine(AppContext.BaseDirectory, "Models", "Faces");
@@ -52,10 +52,7 @@ namespace YuzTanima
                 btnYuzAlgila.Enabled = false;
             }
 
-            btnKameraBaslat.Click += btnKameraBaslat_Click;
-            btnKameraDurdur.Click += btnKameraDurdur_Click;
-            btnGoruntuSec.Click += btnGoruntuSec_Click;
-            btnYuzAlgila.Click += btnYuzAlgila_Click;
+            
 
             this.FormClosing += Form1_FormClosing;
         }
@@ -129,7 +126,7 @@ namespace YuzTanima
 
             dosyaSec.Filter = "Resim Dosyaları|*.jpg;*.jpeg;*.png;*.bmp";
 
-            if(dosyaSec.ShowDialog() == DialogResult.OK)
+            if (dosyaSec.ShowDialog() == DialogResult.OK)
             {
                 try
                 {
@@ -149,7 +146,7 @@ namespace YuzTanima
 
                     GoruntuyuGoster(islenmisGoruntu);
                 }
-                catch(Exception hata)
+                catch (Exception hata)
                 {
                     MessageBox.Show("Görüntü yüklenirken hata oluştu: " + hata.Message);
                 }
@@ -161,7 +158,7 @@ namespace YuzTanima
         //Burada yüzü algılıyoruz
         private void btnYuzAlgila_Click(object sender, EventArgs e)
         {
-            if(sonGoruntu == null || sonGoruntu.Empty())
+            if (sonGoruntu == null || sonGoruntu.Empty())
             {
                 MessageBox.Show("Önce bir görüntü seçin veya kamerayı başlatın!");
                 return;
@@ -181,7 +178,7 @@ namespace YuzTanima
 
             Rect[] yuzler = yuzAlgilayici.YuzleriBul(goruntu);
 
-            if(yuzler.Length == 0)
+            if (yuzler.Length == 0)
             {
                 lblDurum.Text = "Durum: Yüz bulunamadı";
                 lblTahmin.Text = "Tanınan kişi: -";
@@ -198,7 +195,7 @@ namespace YuzTanima
                 //burada bulunan yuz bolgesini aldık
                 using Mat yuzBolgesi = new Mat(goruntu, yuz);
 
-                
+
                 double benzerlik;
 
                 string kisiAdi = yuzTaniyici.TahminEt(yuzBolgesi, out benzerlik);
@@ -207,17 +204,17 @@ namespace YuzTanima
                 Cv2.Rectangle(goruntu, yuz, Scalar.LimeGreen, 3);
 
                 // Yüzün üzerine isim yazdık
-                Cv2.PutText(goruntu, kisiAdi,new OpenCvSharp.Point(yuz.X, yuz.Y - 10), HersheyFonts.HersheySimplex, 0.8, Scalar.Red, 2);
+                Cv2.PutText(goruntu, kisiAdi, new OpenCvSharp.Point(yuz.X, yuz.Y - 10), HersheyFonts.HersheySimplex, 0.8, Scalar.Red, 2);
 
                 tahminler += kisiAdi + ", ";
 
                 if (benzerlik > enYuksekSkor) enYuksekSkor = benzerlik;
-            
+
             }
 
             lblDurum.Text = "Durum: " + yuzler.Length + " yüz algılandı";
 
-            lblTahmin.Text = "Tanınan kişi: " + tahminler.TrimEnd(',',' ');
+            lblTahmin.Text = "Tanınan kişi: " + tahminler.TrimEnd(',', ' ');
 
             lblSkor.Text = "En yüksek benzerlik: %" + enYuksekSkor.ToString("F2");
         }
@@ -238,6 +235,74 @@ namespace YuzTanima
             sonGoruntu?.Dispose();
             pictureBox1.Image?.Dispose();
             zamanlayici.Dispose();
+        }
+
+        private void btnKisiEkle_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Kişi adını aldık
+                string kisiAdi = txtKisiAdi.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(kisiAdi))
+                {
+                    MessageBox.Show("Lütfen kişi adını girin!");
+                    return;
+                }
+
+                // Görüntü boş mu
+                if (sonGoruntu == null || sonGoruntu.Empty())
+                {
+                    MessageBox.Show(
+                        "Önce kamerayı başlatın veya bir görüntü seçin!"
+                    );
+                    return;
+                }
+
+                Rect[] yuzler = yuzAlgilayici.YuzleriBul(sonGoruntu);
+
+                if (yuzler.Length == 0)
+                {
+                    MessageBox.Show("Görüntüde yüz bulunamadı!");
+                    return;
+                }
+
+                // Yanlış kişiyi kaydedebilir, kaydetmesin diye görüntüde 1 kişi var mı onu kontrol ediyoruz.
+                if (yuzler.Length > 1)
+                {
+                    MessageBox.Show(
+                        "Lütfen görüntüde yalnızca bir kişinin yüzü bulunsun!"
+                    );
+                    return;
+                }
+
+                // Yüz bölgesini kırp
+                using Mat yuzBolgesi = new Mat(sonGoruntu, yuzler[0]
+                );
+
+                // Yüz örneğini kaydet ve tanıma listesine ekle
+                bool kaydedildi = yuzTaniyici.OrnekEkle(kisiAdi, yuzBolgesi);
+
+                if (kaydedildi)
+                {
+                    lblKayitDurum.Text = "Kayıt başarılı: " + kisiAdi;
+
+                    lblDurum.Text = "Durum: Yeni kişi eklendi";
+
+                    MessageBox.Show( kisiAdi + " başarıyla kaydedildi!", "Kayıt Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    // İsim kutusunu temizle
+                    txtKisiAdi.Clear();
+                }
+                else
+                {
+                    MessageBox.Show("Yüz fotoğrafı kaydedilemedi!");
+                }
+            }
+            catch (Exception hata)
+            {
+                MessageBox.Show("Kayıt sırasında hata oluştu: " + hata.Message);
+            }
         }
     }
 }
