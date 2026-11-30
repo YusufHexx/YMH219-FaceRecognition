@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\",
+  "WorkspaceRootPath": "C:\\Users\\Yusuf\\Desktop\\YuzTanima\\YuzTanima\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A978D81B-95D2-0EAE-8BC6-ADB50002948B}|YuzTanima\\YuzTanima.csproj|c:\\users\\hex\\desktop\\github\\ymh219-facerecognition\\yuztanima\\yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A978D81B-95D2-0EAE-8BC6-ADB50002948B}|YuzTanima\\YuzTanima.csproj|c:\\users\\yusuf\\desktop\\yuztanima\\yuztanima\\yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A978D81B-95D2-0EAE-8BC6-ADB50002948B}|YuzTanima\\YuzTanima.csproj|solutionrelative:yuztanima\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -13,16 +13,6 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 58,
-          "SelectedChildIndex": -1,
-          "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            }
-          ]
-        },
-        {
           "DockedWidth": 155,
           "SelectedChildIndex": 0,
           "Children": [
@@ -30,11 +20,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\Form1.cs",
+              "DocumentMoniker": "C:\\Users\\Yusuf\\Desktop\\YuzTanima\\YuzTanima\\YuzTanima\\Form1.cs",
               "RelativeDocumentMoniker": "YuzTanima\\Form1.cs",
-              "ToolTip": "C:\\Users\\HEX\\Desktop\\GitHub\\YMH219-FaceRecognition\\YuzTanima\\YuzTanima\\Form1.cs*",
-              "RelativeToolTip": "YuzTanima\\Form1.cs*",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAcwDYAAAAMAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Yusuf\\Desktop\\YuzTanima\\YuzTanima\\YuzTanima\\Form1.cs",
+              "RelativeToolTip": "YuzTanima\\Form1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGIAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T09:29:12.987Z",
               "EditorCaption": "",
