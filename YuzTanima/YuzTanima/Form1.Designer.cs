@@ -58,6 +58,7 @@
             btnKameraBaslat.TabIndex = 1;
             btnKameraBaslat.Text = "Kamera Başlat";
             btnKameraBaslat.UseVisualStyleBackColor = true;
+            btnKameraBaslat.Click += btnKameraBaslat_Click;
             // 
             // btnKameraDurdur
             // 
@@ -67,6 +68,7 @@
             btnKameraDurdur.TabIndex = 2;
             btnKameraDurdur.Text = "Kamera Durdur";
             btnKameraDurdur.UseVisualStyleBackColor = true;
+            btnKameraDurdur.Click += btnKameraDurdur_Click;
             // 
             // btnGoruntuSec
             // 
@@ -76,6 +78,7 @@
             btnGoruntuSec.TabIndex = 3;
             btnGoruntuSec.Text = "Görüntü Seç";
             btnGoruntuSec.UseVisualStyleBackColor = true;
+            btnGoruntuSec.Click += btnGoruntuSec_Click;
             // 
             // btnYuzAlgila
             // 
@@ -85,6 +88,7 @@
             btnYuzAlgila.TabIndex = 4;
             btnYuzAlgila.Text = "Yüz Algıla";
             btnYuzAlgila.UseVisualStyleBackColor = true;
+            btnYuzAlgila.Click += btnYuzAlgila_Click;
             // 
             // lblDurum
             // 
@@ -128,6 +132,7 @@
             Controls.Add(pictureBox1);
             Name = "Form1";
             Text = "Form1";
+            FormClosing += Form1_FormClosing;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
