@@ -131,7 +131,7 @@ Benzerlik skoru, görüntüler arasındaki ortalama piksel farkından hesaplanı
 
 ### 2. Yüz Algılama ve Tanıma
 
-![Yüz Algılama ve Tanıma](screenshots/tanima.png)
+![Yüz Algılama ve Tanıma](screenshots/yuz-algilama.png)
 
 ### 3. Yeni Kişi Ekleme
 
@@ -139,7 +139,7 @@ Benzerlik skoru, görüntüler arasındaki ortalama piksel farkından hesaplanı
 
 ### 4. Yüz Algılama
 
-![Yeni Kişi Ekleme](screenshots/yuz-algilama.png)
+![Yeni Kişi Ekleme](screenshots/tanima.png)
 
 ### 5. Yerel Kayıt Yeri
 
